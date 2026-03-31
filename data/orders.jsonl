@@ -1,0 +1,2 @@
+{"type":"order","createdAt":"2026-03-29T17:36:06.636Z","orderId":"OF1774805766636","planId":"single","planName":"单次深度优化","amount":9.9,"contact":"wechat-paid-demo","note":"希望今天晚上前给出深度版本","status":"pending"}
+{"type":"order","createdAt":"2026-03-30T00:54:56.074Z","orderId":"OF1774832096074D1A6","planId":"single","planName":"单次深度优化","amount":9.9,"contact":"buyer-wechat","note":"今晚投递，尽快","status":"confirmed","payer":"buyer-wechat","proof":"微信已转 9.9 元，时间 22:10","paidAt":"2026-03-30T00:57:37.158Z","adminNote":"","confirmedAt":"2026-03-30T00:59:01.486Z"}

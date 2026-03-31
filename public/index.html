@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OfferFast | 把岗位描述变成面试机会</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">OfferFast / 求职转化实验站</p>
+          <h1>把岗位描述变成面试机会</h1>
+          <p class="lede">先跑成交闭环，再补自动化。现在已经支持下单、手动收款、后台核销。</p>
+          <div class="hero-meta">
+            <span>首版定价锚点：9.9 元/次</span>
+            <span>目标：先验证转化，再接入 AI 增强版</span>
+            <span id="quota-pill">免费额度加载中...</span>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="metric">
+            <span class="metric-label">当前阶段</span>
+            <strong>手动收款 + 人工交付</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">首屏承诺</span>
+            <strong>30 秒给出可执行修改建议</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">管理入口</span>
+            <strong><a class="inline-link" href="/admin.html">订单管理台</a></strong>
+          </div>
+        </aside>
+      </header>
+
+      <main class="grid">
+        <section class="panel input-panel">
+          <div class="panel-head">
+            <h2>即时分析</h2>
+            <p>先验证“用户是否愿意贴内容并看结果”，这是最早期的转化信号。</p>
+          </div>
+          <form id="analyze-form" class="stack">
+            <label class="field">
+              <span>岗位描述 JD</span>
+              <textarea id="jd" name="jd" placeholder="粘贴岗位描述，例如：负责支付系统、风控、资金清结算..." required></textarea>
+            </label>
+            <label class="field">
+              <span>简历内容</span>
+              <textarea id="resume" name="resume" placeholder="粘贴你的简历正文、项目经历、技能栈..." required></textarea>
+            </label>
+            <button id="analyze-button" type="submit">开始分析</button>
+            <label class="switch">
+              <input id="want-premium" type="checkbox" />
+              <span>同时请求深度优化版（已配置模型时自动生效）</span>
+            </label>
+          </form>
+          <p id="form-status" class="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-head">
+            <h2>分析结果</h2>
+            <p>如果用户觉得有价值，直接引导去下单页。</p>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <p>还没有结果。先提交一组真实内容，确认这个方向是否有人愿意使用。</p>
+          </div>
+          <div id="result" class="result hidden">
+            <div class="score-wrap">
+              <span>匹配度</span>
+              <strong id="score">0</strong>
+            </div>
+            <p id="summary" class="summary"></p>
+            <p id="engine" class="engine"></p>
+            <p id="quota-status" class="status compact"></p>
+            <div class="columns">
+              <div>
+                <h3>已覆盖关键词</h3>
+                <ul id="matched-list" class="chip-list"></ul>
+              </div>
+              <div>
+                <h3>待补关键词</h3>
+                <ul id="missing-list" class="chip-list danger"></ul>
+              </div>
+            </div>
+            <div>
+              <h3>项目改写建议</h3>
+              <div id="rewrite-list" class="rewrite-list"></div>
+            </div>
+            <div>
+              <h3>模拟面试题</h3>
+              <div id="question-list" class="question-list"></div>
+            </div>
+            <div id="premium-section" class="premium hidden">
+              <h3>深度优化版</h3>
+              <p id="premium-summary" class="summary"></p>
+              <div id="premium-rewrite-list" class="rewrite-list"></div>
+              <div id="premium-question-list" class="question-list"></div>
+              <p id="closing-pitch" class="summary"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel pricing-panel">
+        <div class="panel-head">
+          <h2>下单与收款</h2>
+          <p>创建订单后会生成独立订单页，买家可按你的收款方式付款并提交付款说明。</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>单次深度优化</h3>
+            <strong>9.9 元</strong>
+            <p>1 份岗位深度重写、模拟问答、面试追问。</p>
+          </article>
+          <article class="price-card">
+            <h3>7 天无限次</h3>
+            <strong>49 元</strong>
+            <p>适合一周内高频投递、转岗和多轮修改。</p>
+          </article>
+        </div>
+        <form id="checkout-form" class="lead-grid">
+          <label class="field">
+            <span>选择套餐</span>
+            <select id="plan-id" name="planId">
+              <option value="single">单次深度优化 / 9.9 元</option>
+              <option value="weekly">7 天无限次 / 49 元</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>联系方式</span>
+            <input id="checkout-contact" name="contact" type="text" placeholder="手机号 / 微信" required />
+          </label>
+          <label class="field field-wide">
+            <span>订单备注</span>
+            <input id="checkout-note" name="note" type="text" placeholder="例如：明天要投某家公司，希望优先处理" />
+          </label>
+          <button type="submit">创建订单</button>
+        </form>
+        <div id="checkout-result" class="checkout-result hidden">
+          <p id="checkout-status" class="status" aria-live="polite"></p>
+          <a id="order-link" class="primary-link hidden" target="_blank" rel="noreferrer">打开订单收款页</a>
+        </div>
+      </section>
+
+      <section class="panel lead-panel">
+        <div class="panel-head">
+          <h2>留资验证</h2>
+          <p>如果用户愿意留联系方式，说明这个方向具备继续投入的价值。</p>
+        </div>
+        <form id="lead-form" class="lead-grid">
+          <label class="field">
+            <span>称呼</span>
+            <input id="lead-name" name="name" type="text" placeholder="可选" />
+          </label>
+          <label class="field">
+            <span>联系方式</span>
+            <input id="lead-contact" name="contact" type="text" placeholder="手机号 / 微信" required />
+          </label>
+          <label class="field field-wide">
+            <span>你希望系统继续帮你做什么</span>
+            <input id="lead-need" name="need" type="text" placeholder="例如：根据 JD 自动重写项目经历，导出 PDF，生成模拟面试答案" required />
+          </label>
+          <button type="submit">提交需求</button>
+        </form>
+        <p id="lead-status" class="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

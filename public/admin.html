@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>订单管理台 | OfferFast</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell narrow">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>订单管理台</h2>
+          <p>输入管理口令后查看订单，并手动确认到账。</p>
+        </div>
+        <form id="admin-form" class="stack">
+          <label class="field">
+            <span>管理口令</span>
+            <input id="admin-token" type="password" placeholder="ADMIN_TOKEN" required />
+          </label>
+          <button type="submit">加载订单</button>
+        </form>
+        <p id="admin-status" class="status"></p>
+        <section class="panel-sub">
+          <h3>收款设置</h3>
+          <form id="settings-form" class="stack">
+            <label class="field">
+              <span>付款说明</span>
+              <textarea id="payment-note" placeholder="例如：转账后请备注订单号并联系微信确认"></textarea>
+            </label>
+            <label class="field">
+              <span>微信收款</span>
+              <input id="wechat-value" type="text" placeholder="微信号 / 收款码说明" />
+            </label>
+            <label class="field">
+              <span>支付宝收款</span>
+              <input id="alipay-value" type="text" placeholder="支付宝账号 / 收款码说明" />
+            </label>
+            <label class="field">
+              <span>银行卡转账</span>
+              <input id="bank-value" type="text" placeholder="开户行 / 户名 / 卡号" />
+            </label>
+            <label class="field">
+              <span>人工联系</span>
+              <input id="contact-value" type="text" placeholder="客服微信 / Telegram / 邮箱" />
+            </label>
+            <button type="submit">保存收款设置</button>
+          </form>
+        </section>
+        <div id="orders" class="rewrite-list"></div>
+      </section>
+    </div>
+    <script src="/admin.js"></script>
+  </body>
+  </html>

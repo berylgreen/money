@@ -1,0 +1,14 @@
+{
+  "name": "offerfast-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "零依赖的求职转化实验站点",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

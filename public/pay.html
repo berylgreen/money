@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>订单付款 | OfferFast</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell narrow">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>订单付款页</h2>
+          <p>按你的收款方式转账后，提交付款说明，等待人工确认。</p>
+        </div>
+        <div id="order-summary" class="order-summary hidden"></div>
+        <div id="methods" class="rewrite-list"></div>
+        <p id="payment-note" class="summary"></p>
+        <form id="proof-form" class="stack">
+          <label class="field">
+            <span>付款人昵称</span>
+            <input id="payer" type="text" placeholder="例如：张三 / wechat_abc" />
+          </label>
+          <label class="field">
+            <span>付款说明</span>
+            <textarea id="proof" placeholder="例如：微信已转 9.9 元，尾号 2351，时间 21:35" required></textarea>
+          </label>
+          <button type="submit">提交付款说明</button>
+        </form>
+        <p id="proof-status" class="status"></p>
+      </section>
+    </div>
+    <script src="/pay.js"></script>
+  </body>
+  </html>
